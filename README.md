@@ -1,7 +1,17 @@
 # Group 7 | Sensory-Adaptive VR
 
-Unity indoor navigation project. This initial commit contains repository setup only.
-The Unity project, headset target and shared API are pending team confirmation.
+Unity indoor navigation project. The environment branch starts from a VR practice template.
+Open the repository root in Unity 2022.3.61f1. The target headset and shared API are pending team confirmation.
+
+## Local setup
+
+1. In Unity Hub, add the folder containing Assets, Packages and ProjectSettings.
+2. Open it with Unity 2022.3.61f1 and allow the first import to finish.
+3. Open Assets/Scenes/BasicScene.unity for XR checks. SampleScene is the original build scene.
+4. Check Console before Play Mode. Verify tracking and movement on the target device before declaring support.
+
+The template uses URP 14.0.12, XR Interaction Toolkit 3.1.2, OpenXR 1.14.2 and Input System 1.14.0.
+Neither sample scene is the final indoor environment.
 
 ## Module ownership
 

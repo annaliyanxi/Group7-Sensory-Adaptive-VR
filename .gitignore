@@ -18,3 +18,5 @@
 *.jks
 .env
 .DS_Store
+/Logs-UnitySetup.log
+/.vsconfig

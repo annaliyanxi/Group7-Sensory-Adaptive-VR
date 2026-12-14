@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
 // All dimensions in metres. Author the furniture once, then share meshes between instances.
-public static class ReadingRoom
+public static partial class ReadingRoom
 {
     const string Path = "Assets/ReadingRoom";
     static Material oak, walnut, steel, sage, linen, bulb, rust;
@@ -55,7 +55,7 @@ public static class ReadingRoom
         }
     }
 
-    static Mesh Bake(string id)
+    static Mesh Bake(string id, string output = Path)
     {
         var mesh=new Mesh{name=id, indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
         mesh.SetVertices(vertices);
@@ -64,7 +64,7 @@ public static class ReadingRoom
         int i=0;
         foreach(var f in faces.Values) mesh.SetTriangles(f,i++);
         mesh.RecalculateBounds();
-        AssetDatabase.CreateAsset(mesh,Path+"/"+id+".asset");
+        AssetDatabase.CreateAsset(mesh,output+"/"+id+".asset");
         vertices.Clear(); normals.Clear();
         return mesh;
     }

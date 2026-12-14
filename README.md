@@ -46,3 +46,26 @@ Keep Game focused until two [TurnTest] entries (45 and 90 degrees) and a
 For manual checks hold Space and tap D for a right snap turn. With Space held,
 hold W to aim at clear ground and release W to teleport. Stop Play Mode after testing.
 The wall and input fixture are Editor-only. Verify the actual headset separately.
+
+## Campus layout (Phase 3)
+
+Open Assets/Scenes/MainEnvironment.unity directly in Unity. Keep EnvironmentTest
+for isolated regression checks. The Group 7 creation tool skips existing outputs.
+The original build scene list has not been changed.
+
+The 28 x 24 m floor uses +Z as north. Spawn at (0, 0, -10), walk north to
+(0, 0, 0), then west or east to the door axis at X = -8 or +8. Turn north or
+south through the opening. Provisional destination trigger centres in metres:
+
+| Trigger | X | Y | Z |
+| --- | ---: | ---: | ---: |
+| Destination_Library | -8 | 1 | 6 |
+| Destination_Cafeteria | -8 | 1 | -6 |
+| Destination_Classroom_A | 8 | 1 | 6 |
+| Destination_Classroom_B | 8 | 1 | -6 |
+
+Each room has a SignAnchor and an 8 x 2 x 7 m trigger. Confirm IDs and arrival
+handling with Members 3 and 4 before integration. No tracking or signs are implemented.
+The initial capsule sweep checked four centreline routes (0.25 m radius, 1.8 m
+total height). After furnishing, repeat the routes with the simulated controller,
+verify door edges and arrival events, and check teleport targets and headset comfort.

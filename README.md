@@ -28,3 +28,17 @@ separate from the support level returned by the engine.
 Branch from develop and open pull requests into develop. Reserve main for stable builds.
 Use separate test scenes and prefabs. Coordinate edits to the main scene.
 Commit Assets with .meta files, Packages and ProjectSettings together.
+
+## Desktop locomotion check
+
+Open Assets/Scenes/EnvironmentTest.unity and enter Play Mode. Focus Game.
+Hold Left Shift and W together to drive the simulated left stick toward the teal wall.
+Keep Left Shift held when releasing W, then use S to back away. HMD-only movement
+does not test the CharacterController. V resets simulated tracking. R changes mouse mode.
+
+For an automated run, with the Editor already open and stopped, create an empty
+Temp/RunEnvironmentWalkTest file in the project root. Enter Play Mode with Game
+focused and leave mouse and keyboard idle. The test consumes the flag and logs
+[WalkTest] in Console. Expect pass=True, a front boundary near 2 m, backward
+movement and less than 5 cm drift over one second. Stop Play Mode after the result.
+The wall and input fixture are Editor-only. Verify the actual headset separately.

@@ -40,5 +40,9 @@ For an automated run, with the Editor already open and stopped, create an empty
 Temp/RunEnvironmentWalkTest file in the project root. Enter Play Mode with Game
 focused and leave mouse and keyboard idle. The test consumes the flag and logs
 [WalkTest] in Console. Expect pass=True, a front boundary near 2 m, backward
-movement and less than 5 cm drift over one second. Stop Play Mode after the result.
+movement and less than 5 cm drift over one second.
+Keep Game focused until two [TurnTest] entries (45 and 90 degrees) and a
+[TeleportTest] appear. Expect pass=True and landing error below 0.15 m.
+For manual checks hold Space and tap D for a right snap turn. With Space held,
+hold W to aim at clear ground and release W to teleport. Stop Play Mode after testing.
 The wall and input fixture are Editor-only. Verify the actual headset separately.

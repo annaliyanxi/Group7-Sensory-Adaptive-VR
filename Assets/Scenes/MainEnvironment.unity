@@ -25748,6 +25748,7 @@ GameObject:
   - component: {fileID: 990071011}
   - component: {fileID: 990071012}
   - component: {fileID: 990071013}
+  - component: {fileID: 990071014}
   m_Layer: 0
   m_Name: Campus Ambience
   m_TagString: Untagged
@@ -25789,3 +25790,11 @@ MonoBehaviour:
   low: {lighting: 0.2, volume: 0.2}
   medium: {lighting: 1, volume: 0.5}
   high: {lighting: 1, volume: 0.75}
+--- !u!114 &990071014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 990071010}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: d158ca0e94954c898ee5f9b537ef23aa, type: 3}
+  entrance: {fileID: 1433895191}
+  offset: {x: 0.86, y: 1.58, z: 2.15}

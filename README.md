@@ -147,3 +147,16 @@ controls that bypass override tracking and can change a channel independently.
 Create Temp/RunCampusConfigCheck before Play to test the shipped defaults.
 Expect [ConfigTest] pass=True. For a manual check press F11 then F1 and F3.
 Lighting should change while ambience stays muted. F5 should restore Medium audio.
+
+### Campus Controls
+
+In MainEnvironment Play Mode look right of the entrance. Campus Ambience creates
+a world-space canvas with XR and mouse raycasters. Use the existing EventSystem.
+In the Editor focus Game View and press P before moving the mouse to pause
+simulator mouse look and translation. Press P again to restore them.
+Select Low to check both targets reach 20%. The +/- buttons change targets by
+10 percentage points and set independent overrides. Use preset clears both
+overrides, including adaptive ones. Reset returns to Medium and unmutes.
+For a one-shot button event test create Temp/RunCampusPanelCheck before Play.
+Expect [PanelTest] pass=True and pointer mode enabled with the simulator.
+On hardware, verify ray hover, select, readability and comfort at the entrance.

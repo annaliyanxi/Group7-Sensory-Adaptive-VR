@@ -26,6 +26,7 @@ namespace Group7.Environment
         public bool LightingOverridden { get; private set; }
         public bool VolumeOverridden { get; private set; }
         public bool IsReady => lighting && ambience && lighting.isActiveAndEnabled && ambience.isActiveAndEnabled;
+        public float LightingTarget => lighting ? lighting.TargetIntensity : 0;
         public bool IsMuted => ambience && ambience.IsMuted;
 
         void Start()

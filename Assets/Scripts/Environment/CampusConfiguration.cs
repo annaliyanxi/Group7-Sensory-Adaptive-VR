@@ -39,6 +39,25 @@ namespace Group7.Environment
         public float GetLightingIntensity() => lighting ? lighting.GetLightingIntensity() : 0;
         public float GetAmbientVolume() => ambience ? ambience.GetAmbientVolume() : 0;
 
+        // Sample on the Unity main thread after Start. Missing data is not a Low preset.
+        public bool TryGetEnvironmentState(out CampusEnvironmentState state)
+        {
+            state = default;
+            if (!isActiveAndEnabled || !IsReady) return false;
+            state = new CampusEnvironmentState
+            {
+                environmentComplexity = GetEnvironmentComplexity(),
+                ambientSoundLevel = IsMuted ? 0f : GetAmbientVolume(),
+                ambientVolumeTarget = GetAmbientVolume(),
+                isMuted = IsMuted,
+                lightingIntensity = GetLightingIntensity(),
+                lightingTarget = LightingTarget,
+                lightingOverridden = LightingOverridden,
+                volumeOverridden = VolumeOverridden
+            };
+            return true;
+        }
+
         public void SetEnvironmentComplexity(int level)
         {
             if (!IsReady || level < 0 || level > 2) return;

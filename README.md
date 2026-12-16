@@ -160,3 +160,33 @@ overrides, including adaptive ones. Reset returns to Medium and unmutes.
 For a one-shot button event test create Temp/RunCampusPanelCheck before Play.
 Expect [PanelTest] pass=True and pointer mode enabled with the simulator.
 On hardware, verify ray hover, select, readability and comfort at the entrance.
+
+### Environment data for the shared controller (proposed mapping)
+
+Read CampusConfiguration on the Unity main thread after Start. Sample at the
+controller's decision interval. No polling loop, AI rules or shared types are
+installed by Member 1. The controller owns timing and any conversion to its schema.
+
+```csharp
+// environment is a serialized Group7.Environment.CampusConfiguration reference.
+if (environment && environment.TryGetEnvironmentState(out var sample))
+{
+    Debug.Log(JsonUtility.ToJson(sample)); // Demo only
+}
+```
+
+- Skip missing samples (false). Zero is a valid Low complexity or silent level.
+- environmentComplexity uses Low 0, Medium 1, High 2, independent of SupportLevel.
+- ambientSoundLevel is the normalized target after mute. It is not measured SPL
+  or the instantaneous output of an AudioSource during a crossfade.
+- ambientVolumeTarget retains the pre-mute target. isMuted identifies explicit mute.
+- lightingIntensity is the normalized current fade position. lightingTarget is
+  the requested position. Zero still provides soft illumination.
+- lightingOverridden and volumeOverridden report per-channel preset locks.
+  Both panel and external API writes can set them. They do not identify the author.
+- ResetEnvironment restores Medium, clears locks and unmutes. Samples are values
+  and remain unchanged after later writes. No sample history is retained.
+
+Create Temp/RunCampusStateCheck before Play in MainEnvironment to exercise a mock
+consumer, JSON round-trip, mute, overrides, reset and missing references.
+Look for [StateTest] pass=True. Live controller integration is still pending.

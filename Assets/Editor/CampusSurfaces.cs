@@ -66,7 +66,7 @@ public static class CampusSurfaces
     }
 
     // Project each connected surface as one piece to keep bevel UVs continuous.
-    static void Map(Mesh m)
+    internal static void Map(Mesh m)
     {
         var points=m.vertices;
         var index=m.triangles;

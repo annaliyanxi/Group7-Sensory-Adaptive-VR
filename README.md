@@ -7,7 +7,7 @@ Open the repository root in Unity 2022.3.61f1. The target headset and shared API
 
 1. In Unity Hub, add the folder containing Assets, Packages and ProjectSettings.
 2. Open it with Unity 2022.3.61f1 and allow the first import to finish.
-3. Open Assets/Scenes/BasicScene.unity for XR checks. SampleScene is the original build scene.
+3. Open Assets/Scenes/MainEnvironment.unity for the campus demo. It is build index 0. SampleScene is disabled.
 4. Check Console before Play Mode. Verify tracking and movement on the target device before declaring support.
 
 The template uses URP 14.0.12, XR Interaction Toolkit 3.1.2, OpenXR 1.14.2 and Input System 1.14.0.

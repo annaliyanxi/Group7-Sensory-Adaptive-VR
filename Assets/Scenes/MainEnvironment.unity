@@ -25798,3 +25798,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d158ca0e94954c898ee5f9b537ef23aa, type: 3}
   entrance: {fileID: 1433895191}
   offset: {x: 0.86, y: 1.58, z: 2.15}
+  font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}

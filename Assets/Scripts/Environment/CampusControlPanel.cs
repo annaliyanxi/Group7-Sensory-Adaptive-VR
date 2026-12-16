@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 #endif
 using UnityEngine.UI;
+using TMPro;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
 namespace Group7.Environment
@@ -16,9 +17,9 @@ namespace Group7.Environment
         [SerializeField] Vector3 offset = new Vector3(.86f, 1.58f, 2.15f);
         CampusConfiguration config;
         RectTransform root;
-        Font font;
-        Text lightValue, audioValue, muteLabel, status;
-        readonly Text[] presets = new Text[3];
+        [SerializeField] TMP_FontAsset font;
+        TextMeshProUGUI lightValue, audioValue, muteLabel, status;
+        readonly TextMeshProUGUI[] presets = new TextMeshProUGUI[3];
         static readonly Color Ink = new Color32(18, 41, 52, 255);
         static readonly Color Slate = new Color32(42, 69, 81, 255);
         static readonly Color Mint = new Color32(126, 228, 198, 255);
@@ -32,11 +33,10 @@ namespace Group7.Environment
                 enabled = false;
                 return;
             }
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             root = Place(transform, "Campus Controls", 0, 0, 720);
             root.position = entrance.TransformPoint(offset);
             root.rotation = Quaternion.LookRotation(entrance.TransformDirection(new Vector3(offset.x, 0, offset.z)));
-            root.localScale = Vector3.one * .00145f;
+            root.localScale = Vector3.one * .00166f;
             root.sizeDelta = new Vector2(720, 584);
             var canvas = root.gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
@@ -46,8 +46,8 @@ namespace Group7.Environment
             var background = root.gameObject.AddComponent<Image>();
             background.color = Ink;
             background.raycastTarget = false;
-            Label(root, "Environment", -125, 231, 400, 43, TextAnchor.MiddleLeft);
-            status = Label(root, "", 175, 231, 300, 23, TextAnchor.MiddleRight);
+            Label(root, "Environment", -125, 231, 400, 49, TextAlignmentOptions.Left);
+            status = Label(root, "", 175, 231, 300, 28, TextAlignmentOptions.Right);
             status.color = Mint;
             for (int i = 0; i < 3; i++)
             {
@@ -60,16 +60,16 @@ namespace Group7.Environment
             muteLabel = Control("Mute", -222, -168, 206, () => config.SetMuted(!config.IsMuted));
             Control("Use preset", 0, -168, 206, config.ClearOverrides);
             Control("Reset", 222, -168, 206, config.ResetEnvironment);
-            Label(root, "Use preset clears light and sound overrides", 0, -244, 680, 23).color = Mint;
+            Label(root, "Use preset clears overrides", 0, -244, 680, 28).color = Mint;
             Refresh();
         }
 
-        Text Row(string title, int y, UnityAction<float> change)
+        TextMeshProUGUI Row(string title, int y, UnityAction<float> change)
         {
-            Label(root, title, -217, y, 216, 31, TextAnchor.MiddleLeft);
+            Label(root, title, -217, y, 216, 35, TextAlignmentOptions.Left);
             Control(title + " down", 1, y, 105, () => change(-.1f)).text = "-";
             Control(title + " up", 272, y, 105, () => change(.1f)).text = "+";
-            return Label(root, "", 137, y, 156, 32);
+            return Label(root, "", 137, y, 156, 36);
         }
 
         RectTransform Place(Transform parent, string title, int x, int y, int width)
@@ -81,11 +81,12 @@ namespace Group7.Environment
             return rect;
         }
 
-        Text Label(RectTransform parent, string title, int x, int y, int width, int size,
-            TextAnchor align = TextAnchor.MiddleCenter)
+        TextMeshProUGUI Label(RectTransform parent, string title, int x, int y, int width, int size,
+            TextAlignmentOptions align = TextAlignmentOptions.Center)
         {
-            var label = Place(parent, "Label " + title, x, y, width).gameObject.AddComponent<Text>();
-            label.font = font;
+            var label = Place(parent, "Label " + title, x, y, width).gameObject.AddComponent<TextMeshProUGUI>();
+            if (font) label.font = font;
+            label.enableWordWrapping = false;
             label.fontSize = size;
             label.alignment = align;
             label.raycastTarget = false;
@@ -93,7 +94,7 @@ namespace Group7.Environment
             return label;
         }
 
-        Text Control(string title, int x, int y, int width, UnityAction click)
+        TextMeshProUGUI Control(string title, int x, int y, int width, UnityAction click)
         {
             var rect = Place(root, title, x, y, width);
             var image = rect.gameObject.AddComponent<Image>();
@@ -105,7 +106,7 @@ namespace Group7.Environment
             colors.pressedColor = Color.gray;
             button.colors = colors;
             button.onClick.AddListener(click);
-            return Label(rect, title, 0, 0, width, 29);
+            return Label(rect, title, 0, 0, width, 33);
         }
 
         int lastLight = -1, lastVolume = -1, lastLevel = -1;

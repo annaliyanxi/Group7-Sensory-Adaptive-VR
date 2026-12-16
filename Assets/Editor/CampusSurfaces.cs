@@ -181,11 +181,17 @@ public static class CampusSurfaces
         var wood=Grain();
         var tiles=Floor(plane);
         var glass=AssetDatabase.LoadAssetAtPath<Material>("Assets/CampusFinishes/Frosted daylight.mat");
-        glass.SetTexture("_BaseMap",Frost());
+        var glazing = Frost();
+        glass.SetTexture("_BaseMap",glazing);
+        glass.SetTexture("_EmissionMap",glazing);
         glass.SetColor("_BaseColor",new Color(.85f,.91f,.98f));
-        glass.SetColor("_EmissionColor",new Color(.13f,.17f,.21f));
+        glass.SetColor("_EmissionColor",new Color(.46f,.56f,.64f));
         glass.EnableKeyword("_EMISSION");
         EditorUtility.SetDirty(glass);
+        var diffuser = AssetDatabase.LoadAssetAtPath<Material>("Assets/CampusFinishes/Warm white.mat");
+        diffuser.SetColor("_EmissionColor",new Color(.65f,.56f,.41f));
+        diffuser.EnableKeyword("_EMISSION");
+        EditorUtility.SetDirty(diffuser);
         void Surface(string path,Texture2D map,float scale,float smooth,Color tint)
         {
             var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/"+path+".mat");

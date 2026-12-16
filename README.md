@@ -104,3 +104,18 @@ on a saved MainEnvironment scene. This rewrites generated textures and furniture
 and restores the baseline lighting. Review the material and scene diff before merging.
 Keep moving distractions out of this bake. The window gradient simulates frosted
 glass and does not render a view outdoors.
+
+### Campus Ambience (Member 1)
+
+MainEnvironment uses four original synthesized 20-second mono loops in Assets/CampusAudio.
+The AudioListener selects a track inside each Destination box. Both classrooms share
+one track. The corridor plays outside these boxes. Only ambience volume changes.
+CampusAmbience.SetAmbientVolume accepts 0 to 1. GetAmbientVolume returns the target
+even while muted. SetMuted preserves it and ResetAudio restores 0.5 and unmutes.
+
+In Editor Play Mode focus Game View and use F9/F10 to lower/raise volume by 0.1,
+F11 to toggle mute and F12 to reset. Walk through each destination and return to
+the corridor. Listen for a smooth transition and check the loop beyond 20 seconds.
+For a one-shot automated check create Temp/RunCampusAudioCheck before Play.
+Expect [AudioTest] pass=True playing=4/4. The check samples box centers without
+moving the XR rig. It does not measure physical output or headset comfort.

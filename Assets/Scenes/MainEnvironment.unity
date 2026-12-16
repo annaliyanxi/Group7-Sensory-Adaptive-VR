@@ -25722,6 +25722,7 @@ SceneRoots:
   - {fileID: 539242681}
   - {fileID: 2009749692}
   - {fileID: 1779208652}
+  - {fileID: 990071011}
 --- !u!114 &299639871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25739,3 +25740,40 @@ MonoBehaviour:
   softAmbientScale: 0.82
   transitionSeconds: 1.5
   editorShortcuts: 1
+--- !u!1 &990071010
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990071011}
+  - component: {fileID: 990071012}
+  m_Layer: 0
+  m_Name: Campus Ambience
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &990071011
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 990071010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &990071012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 990071010}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 82861e326e494e05b995b4153621aeec, type: 3}
+  zones:
+  - {fileID: 1050689522}
+  - {fileID: 1260098426}
+  - {fileID: 1374401070}
+  - {fileID: 1882416349}
+  tracks:
+  - {fileID: 8300000, guid: 8600398ed7564349b1ae6463a03b5c52, type: 3}
+  - {fileID: 8300000, guid: 3f0fdcf42ac64c2dbcbf741dfc80589c, type: 3}
+  - {fileID: 8300000, guid: 334d22e144df42ed9f96956a10af52d7, type: 3}
+  - {fileID: 8300000, guid: 6c8adb7b57ca475597e6d78c837983e6, type: 3}

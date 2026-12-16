@@ -4266,6 +4266,7 @@ GameObject:
   - component: {fileID: 299639869}
   - component: {fileID: 299639868}
   - component: {fileID: 299639870}
+  - component: {fileID: 299639871}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -25721,3 +25722,20 @@ SceneRoots:
   - {fileID: 539242681}
   - {fileID: 2009749692}
   - {fileID: 1779208652}
+--- !u!114 &299639871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299639867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 380db0d1947340adafb616cac5a98b7f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  keyLight: {fileID: 299639868}
+  softDirectScale: 0.55
+  softAmbientScale: 0.82
+  transitionSeconds: 1.5
+  editorShortcuts: 1

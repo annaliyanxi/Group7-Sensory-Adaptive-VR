@@ -69,3 +69,38 @@ handling with Members 3 and 4 before integration. No tracking or signs are imple
 The initial capsule sweep checked four centreline routes (0.25 m radius, 1.8 m
 total height). After furnishing, repeat the routes with the simulated controller,
 verify door edges and arrival events, and check teleport targets and headset comfort.
+
+## Member 1 lighting
+
+Open Assets/Scenes/MainEnvironment.unity. The Directional Light has a CampusLighting
+component (Group7.Environment). It owns the key light and the three Trilight ambient
+colours in this scene. Keep one active controller per loaded campus. The original
+light values are captured when the component is enabled.
+
+In Play Mode focus Game, press F6 for Soft, F7 for Normal or F8 to reset.
+Editor shortcuts can be disabled on the component. Normal starts at 0.68 direct
+intensity. Soft scales this to 0.374 and the ambient colours to 82 percent.
+These are prototype values and need headset review. The full-range transition
+takes 1.5 seconds at normal frame rates. Large frame steps are capped.
+
+Member 4 can reference CampusLighting in the Inspector and call
+SetLightingIntensity(float), SetSoft(), SetNormal() or ResetLighting().
+The normalized scale runs from 0 (Soft) to 1 (Normal). Finite inputs are clamped.
+NaN and infinity are ignored. GetLightingIntensity() reports the interpolated
+level and TargetIntensity reports the requested level. SupportLevel mapping
+and adaptation cooldown remain outside this component.
+
+To run the one-shot check, create an empty Temp/RunCampusLightCheck file while
+the Editor is open and stopped. Enter Play Mode in MainEnvironment and leave
+the controls idle until Console shows [Lighting] pass=True. The check exercises
+clamping, invalid input, gradual dimming, a mid-transition reset and restoration.
+Stop Play Mode before making scene edits.
+
+## Surface maintenance
+
+The generated floor texture includes shadows from fixed furniture colliders.
+After altering fixed layout or floor scale, use Group 7 > Apply Campus Surfaces
+on a saved MainEnvironment scene. This rewrites generated textures and furniture UVs
+and restores the baseline lighting. Review the material and scene diff before merging.
+Keep moving distractions out of this bake. The window gradient simulates frosted
+glass and does not render a view outdoors.

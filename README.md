@@ -119,3 +119,31 @@ the corridor. Listen for a smooth transition and check the loop beyond 20 second
 For a one-shot automated check create Temp/RunCampusAudioCheck before Play.
 Expect [AudioTest] pass=True playing=4/4. The check samples box centers without
 moving the XR rig. It does not measure physical output or headset comfort.
+
+### CampusConfiguration (Member 1)
+
+In MainEnvironment select Campus Ambience > Campus Configuration. The Inspector
+holds both controller references and three editable presets. Initial demo values
+are normalized targets, pending team review. High keeps the normal light ceiling.
+
+| Editor key | EnvironmentComplexity | Lighting | Ambient volume |
+| --- | --- | --- | --- |
+| F1 | Low (0) | 0.2 | 0.2 |
+| F2 | Medium (1, startup) | 1 | 0.5 |
+| F3 | High (2) | 1 | 0.75 |
+
+Use Group7.Environment.CampusConfiguration after scene initialization. Check IsReady
+before calling SetEnvironmentComplexity(int). Invalid levels are ignored.
+SetLightingIntensity(float) and SetAmbientVolume(float) each override one channel
+across preset changes. Finite values clamp to 0..1. Call ClearOverrides() (F4)
+to reapply the selected preset while retaining mute. SetMuted(bool) controls
+ambience only. ResetEnvironment() (F5) selects Medium, clears overrides and unmutes.
+GetLightingIntensity() reads the current fade position. GetAmbientVolume() reads
+the target before mute. Read IsMuted and GetEnvironmentComplexity() separately.
+SupportLevel belongs to the shared adaptation logic. This component makes no AI decisions.
+Use this API for adaptation. Direct controller calls and F6-F12 are diagnostic
+controls that bypass override tracking and can change a channel independently.
+
+Create Temp/RunCampusConfigCheck before Play to test the shipped defaults.
+Expect [ConfigTest] pass=True. For a manual check press F11 then F1 and F3.
+Lighting should change while ambience stays muted. F5 should restore Medium audio.
